@@ -1,0 +1,18 @@
+-- الصقي هذا الملف كاملًا في Supabase > SQL Editor ثم Run (مرة واحدة فقط)
+CREATE TABLE IF NOT EXISTS users(id SERIAL PRIMARY KEY,email TEXT UNIQUE,pw TEXT,name TEXT DEFAULT '',is_admin INT DEFAULT 0,created TIMESTAMPTZ DEFAULT now());
+CREATE TABLE IF NOT EXISTS chats(id SERIAL PRIMARY KEY,user_id INT,title TEXT,pinned INT DEFAULT 0,created TIMESTAMPTZ DEFAULT now());
+CREATE TABLE IF NOT EXISTS messages(id SERIAL PRIMARY KEY,chat_id INT,role TEXT,content TEXT,section TEXT,rating INT DEFAULT 0,created TIMESTAMPTZ DEFAULT now());
+CREATE TABLE IF NOT EXISTS weak(id SERIAL PRIMARY KEY,user_id INT,question TEXT,explain TEXT,created TIMESTAMPTZ DEFAULT now());
+CREATE TABLE IF NOT EXISTS errors(id SERIAL PRIMARY KEY,msg TEXT,created TIMESTAMPTZ DEFAULT now());
+CREATE TABLE IF NOT EXISTS resets(token TEXT PRIMARY KEY,user_id INT,exp DOUBLE PRECISION);
+CREATE TABLE IF NOT EXISTS reminders(id SERIAL PRIMARY KEY,user_id INT,hhmm TEXT,label TEXT,tz INT DEFAULT 0,last_sent TEXT DEFAULT '');
+CREATE INDEX IF NOT EXISTS idx_msg_chat ON messages(chat_id);
+CREATE INDEX IF NOT EXISTS idx_chats_user ON chats(user_id);
+-- أمان: منع أي وصول لجداولك من الإنترنت المباشر (السيرفر الخاص بك يتصل بصلاحية كاملة ولا يتأثر)
+ALTER TABLE users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE chats ENABLE ROW LEVEL SECURITY;
+ALTER TABLE messages ENABLE ROW LEVEL SECURITY;
+ALTER TABLE weak ENABLE ROW LEVEL SECURITY;
+ALTER TABLE errors ENABLE ROW LEVEL SECURITY;
+ALTER TABLE resets ENABLE ROW LEVEL SECURITY;
+ALTER TABLE reminders ENABLE ROW LEVEL SECURITY;

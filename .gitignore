@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+*.db
+__pycache__/
+*.pyc
+public/
+.vercel/
+.venv/

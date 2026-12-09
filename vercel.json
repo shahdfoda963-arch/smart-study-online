@@ -1,0 +1,6 @@
+{
+  "buildCommand": "mkdir -p public && cp -r frontend/* public/",
+  "outputDirectory": "public",
+  "functions": { "api/index.py": { "maxDuration": 60 } },
+  "rewrites": [ { "source": "/api/(.*)", "destination": "/api/index" } ]
+}
