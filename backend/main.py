@@ -115,7 +115,7 @@ def delchat(cid:int,u=Depends(me)):
 @app.get("/api/chats/{cid}/messages")
 def msgs(cid:int,u=Depends(me)):
     c=db();own(c,cid,u);return [dict(r) for r in c.execute("select id,role,content,section,rating from messages where chat_id=? order by id",(cid,))]
-SYS={"explain":"اشرح المادة شرحًا مبسطًا بأمثلة.","summary":"لخّص في نقاط مرتبة.","quiz":"اصنع اختبارًا من 5 أسئلة.","mini":"اصنع امتحانًا مصغرًا من 8 أسئلة.","files":"حلّل الملفات/الصور المرفقة واشرح محتواها.","links":"حلّل محتوى الرابط وأعطِ ملخصًا دراسيًا."}
+SYS={"explain":"ابدأ الشرح مباشرة من أول جملة بدون أي مقدمة أو ترحيب أو جمل مثل بالتأكيد أو سأشرح لك. اكتب كلامًا عاديًا متصلًا في فقرات قصيرة، بدون ترقيم أرقام وبدون نقاط أو شرطات وبدون هاشتاجات أو نجوم أو عناوين أو أي رموز تنسيق. اشرح بشكل مبسط ومباشر وضمّن مثالًا داخل الكلام نفسه.","summary":"لخّص في نقاط مرتبة.","quiz":"اصنع اختبارًا من 5 أسئلة.","mini":"اصنع امتحانًا مصغرًا من 8 أسئلة.","files":"حلّل الملفات/الصور المرفقة واشرح محتواها.","links":"حلّل محتوى الرابط وأعطِ ملخصًا دراسيًا."}
 QZ=' أرجع JSON فقط بلا أي نص آخر: {"quiz":[{"q":"..","options":["..",".."],"answer":0,"explain":"لماذا الصحيحة صحيحة والبقية خاطئة"}]}'
 class Send(BaseModel):
     text:str;section:str="explain";lang:str="ar";images:list[str]=[];pdf:str="";docx:str="";url:str="";regen:bool=False
